@@ -65,14 +65,16 @@ footer strong{color:var(--text);letter-spacing:.18em}
 .detail-cover{min-height:330px;border-radius:16px;background:var(--cover);display:grid;place-items:center;text-align:center;padding:20px;font:700 32px 'Playfair Display',serif}
 .detail-copy h2{font-size:38px;margin:10px 0}
 .detail-copy p{color:var(--muted)}
-.chapter-area{padding:0 30px 30px}
+.character-section{margin-top:24px}.character-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.character-card{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#100b18}.character-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}.character-card strong{display:block;padding:8px;font-size:12px;text-align:center}.chapter-area{padding:0 30px 30px}
 .chapter-list{display:grid;gap:10px}
 .chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
 .chapter button{white-space:nowrap}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-top{grid-template-columns:1fr}.detail-cover{min-height:230px}}
-@media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:16px;letter-spacing:.15em}.logo{width:38px;height:38px}nav{gap:12px}nav a{font-size:12px}.hero{padding:28px 6vw 48px}.hero p{font-size:16px}.section{padding:44px 6vw}.grid{grid-template-columns:1fr;gap:16px}.cover{height:auto;aspect-ratio:2/3;max-height:none}.card-body{padding:16px}.card p{min-height:0}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}}
+@media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:16px;letter-spacing:.15em}.logo{width:38px;height:38px}nav{gap:12px}nav a{font-size:12px}.hero{padding:28px 6vw 48px}.hero p{font-size:16px}.section{padding:44px 6vw}.grid{grid-template-columns:1fr;gap:16px}.cover{height:auto;aspect-ratio:2/3;max-height:none}.card-body{padding:16px}.card p{min-height:0}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}}
 
 .reader-overlay{display:none;position:fixed;inset:0;z-index:60;background:#100b18;overflow-y:auto}.reader-overlay.show{display:block}.reader-bar{height:64px;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#100b18f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.reader-bar strong{font-family:'Playfair Display',serif;font-size:15px;text-align:center;flex:1}.reader-back,.reader-close,.reader-back-bottom{background:#24182f;color:var(--text);border:1px solid #c18aff55;border-radius:999px;padding:9px 13px}.reader-close{font-size:22px;width:40px;height:40px;padding:0}.reader-content{max-width:760px;margin:0 auto;padding:22px 14px 50px}.reader-chapter{text-align:center;color:var(--violet);font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,32px);margin:8px 0 24px}.reader-pages{display:flex;flex-direction:column;gap:0;background:#0b0810}.reader-pages img{display:block;width:100%;height:auto;margin:0;padding:0}.reader-empty{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 22px;background:linear-gradient(145deg,#24152f,#100b18 70%);border:1px solid var(--line);border-radius:18px}.reader-spark{font-size:38px;color:var(--violet)}.reader-empty h2{font-size:28px;margin:14px 0}.reader-empty p{max-width:500px;color:var(--muted)}.reader-format{margin-top:16px;color:var(--violet);font-size:12px;letter-spacing:.08em}.reader-back-bottom{display:block;margin:24px auto 0;padding:12px 20px}@media(max-width:520px){.reader-content{padding:16px 0 36px}.reader-chapter{padding:0 14px}.reader-empty{border-radius:0;min-height:60vh}.reader-bar{padding:0 10px}.reader-back{font-size:12px;padding:8px 10px}.reader-bar strong{font-size:13px}}
+
+.character-section{margin:28px 0 8px;padding-top:24px;border-top:1px solid var(--line)}.character-section h3{font-family:'Playfair Display',serif;font-size:23px;margin:6px 0 16px}.character-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.character-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#160f1d}.character-card img{display:block;width:100%;height:auto;aspect-ratio:1087/1536;object-fit:contain;background:#09070b}.character-card strong{display:block;padding:10px 11px 2px;color:var(--text);font-family:'Playfair Display',serif}.character-card small{display:block;padding:0 11px 12px;color:var(--muted)}.reader-pages img{width:100%;height:auto;object-fit:contain}
 </style>
 </head>
 <body>
@@ -112,9 +114,10 @@ footer strong{color:var(--text);letter-spacing:.18em}
     <button class="close" onclick="closeDetail()" aria-label="Schließen">×</button>
     <div class="detail-top">
       <div class="detail-cover" id="detailCover"></div>
-      <div class="detail-copy"><div class="tags" id="detailTags"></div><h2 id="detailTitle"></h2><div class="age" id="detailAge"></div><p id="detailDescription"></p><p id="detailLong"></p></div>
+      <div class="detail-copy"><div class="tags" id="detailTags"></div><h2 id="detailTitle"></h2><div class="age" id="detailAge"></div><p id="detailDescription"></p><p id="detailLong"></p><div id="characterSection" class="character-section" style="display:none"><div class="eyebrow">Die Figuren</div><h3>Charaktere</h3><div class="character-grid" id="characterGrid"></div></div></div>
     </div>
     <div class="chapter-area"><div class="eyebrow">Kapitelübersicht</div><h3>Deine Reise beginnt hier</h3><div class="chapter-list" id="chapterList"></div></div>
+    <section class="character-section" id="seelenbundCharacters" style="display:none"><div class="eyebrow">Charaktere</div><h3>Die Menschen von SEELENBUND</h3><div class="character-grid" id="characterGrid"></div></section>
   </div>
 </div>
 
@@ -126,18 +129,29 @@ footer strong{color:var(--text);letter-spacing:.18em}
   </div>
   <div class="reader-content">
     <div class="reader-chapter" id="readerChapterTitle"></div>
-    <div class="reader-pages" id="readerPages"><div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung. Sobald die hochkantigen Webtoon-Panels hochgeladen sind, erscheinen sie hier direkt untereinander – zum endlosen Scrollen.</p><span class="reader-format">1080 × 1920 px · Vertikales Scrollformat</span></div></div>
+    <div class="reader-pages" id="readerPages"><div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung. Sobald die hochkantigen Webtoon-Panels hochgeladen sind, erscheinen sie hier direkt untereinander – zum endlosen Scrollen.</p><span class="reader-format">Originalformat · 1024 × 1536 px</span></div></div>
     <button class="reader-back-bottom" onclick="closeReader()">Zurück zur Manga-Auswahl</button>
   </div>
 </div>
 
 <script>
 const manga = [
- {id:'seelenbund',title:'SEELENBUND',genre:'Dark Romance',age:'16+',date:'2026-12-27',cover:'linear-gradient(145deg,#4b1729,#160d1b 75%)',coverImage:'seelenbund-cover.png',description:'Eine Liebe zwischen Macht, Geheimnissen und gefährlichen Versprechen.',long:'Livia Bellandi gerät in eine Welt, in der Loyalität einen hohen Preis hat. Alessio Moretti ist ein Mann, den alle fürchten – doch hinter seiner Fassade verbirgt sich eine Vergangenheit, die alles verändern könnte.',chapters:['Prolog – Die Frau aus meinen Träumen','Kapitel 1 – Ein gefährliches Wiedersehen','Kapitel 2 – Zwischen zwei Welten']},
+ {id:'seelenbund',title:'SEELENBUND',genre:'Dark Romance',age:'16+',date:'2026-12-27',cover:'linear-gradient(145deg,#4b1729,#160d1b 75%)',coverImage:'seelenbund-cover.png',description:'Eine Liebe zwischen Macht, Geheimnissen und gefährlichen Versprechen.',long:'Livia Bellandi gerät in eine Welt, in der Loyalität einen hohen Preis hat. Alessio Moretti ist ein Mann, den alle fürchten – doch hinter seiner Fassade verbirgt sich eine Vergangenheit, die alles verändern könnte.',chapters:['Kapitel 1 – Die Frau aus meinem Traum','Kapitel 2 – Zwischen zwei Welten']},
  {id:'maerchenmond',title:'MÄRCHENMOND',genre:'Fantasy',age:'12+',date:'2026-12-26',cover:'linear-gradient(145deg,#26385b,#171020 75%)',coverImage:'maerchenmond-cover.png',description:'Zehn Märchen. Zehn Schicksale. Ein Mond, der mehr weiß, als er zeigt.',long:'Eine düstere Manga-Anthologie, in der bekannte Märchen neue Schatten werfen. Mut, Verrat, Magie und Entscheidungen bestimmen das Schicksal jeder Figur.',chapters:['Prolog – Wenn der Märchenmond erwacht','Märchen 1 – Das erste Schicksal','Märchen 2 – Hinter Dornen verborgen']},
  {id:'schwarzer-schrecken',title:'THE BLACK KNIGHT – DIE ROSE UND DAS MONSTER',genre:'Dark Fantasy',age:'16+',date:'2026-12-25',cover:'linear-gradient(145deg,#29232d,#08090e 75%)',coverImage:'black-knight-cover.png',description:'Ein gefürchteter Ritter. Eine Prinzessin. Ein Königreich voller Vorurteile.',long:'Sir Malachar Veyr kehrt siegreich aus dem Krieg zurück. Während das Volk den Prinzen feiert, begegnet es dem Schwarzen Schrecken mit Angst. Doch die Prinzessin sieht etwas, das alle anderen übersehen.',chapters:['Prolog – Die Rückkehr des Schwarzen Schreckens','Kapitel 1 – Der Wunsch des Königs','Kapitel 2 – Die Prinzessin und das Monster']},
  {id:'wunschpunsch',title:'DIE MITTERNACHTSBRAUER',genre:'Fantasy / Humor',age:'12+',date:'2026-12-22',cover:'linear-gradient(145deg,#38604b,#121a1a 75%)',coverImage:'mitternachtsbrauer-cover.png',description:'Ein magischer Abend, ein gefährlicher Zaubertrank und jede Menge Chaos.',long:'Eine fantastische Manga-Adaption rund um Magie, Wünsche und die Folgen, wenn Zauberei außer Kontrolle gerät.',chapters:['Kapitel 1 – Eine verhängnisvolle Einladung','Kapitel 2 – Der Trank ist gebraut','Kapitel 3 – Mitternacht naht']}
 ];
+const seelenbundCharacters = [
+ {name:'Alessio Moretti',image:'alessio-moretti.jpg'},
+ {name:'Elena Moretti',image:'elena-moretti.jpg'},
+ {name:'Sofia Bellandi',image:'sofia-bellandi.jpg'},
+ {name:'Livia Bellandi',image:'livia-bellandi.jpg'},
+ {name:'Donatello Bellandi',image:'donatello-bellandi.jpg'},
+ {name:'Vittorio Russo',image:'vittorio-russo.jpg'},
+ {name:'Gabriele Moretti',image:'gabriele-moretti.jpg'},
+ {name:'Marco',image:'marco.jpg'}
+];
+const seelenbundPanels = Array.from({length:20},(_,i)=>`panel-${String(i+1).padStart(2,'0')}.png`);
 const grid=document.getElementById('mangaGrid');
 const search=document.getElementById('search');
 const genreFilter=document.getElementById('genreFilter');
@@ -160,11 +174,19 @@ function openDetail(id){
  document.getElementById('detailTags').innerHTML=`<span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span>`;
  document.getElementById('detailTitle').textContent=m.title;document.getElementById('detailAge').textContent='Alterskennzeichnung: '+m.age+' · Status: In Vorbereitung';
  document.getElementById('detailDescription').textContent=m.description;document.getElementById('detailLong').textContent=m.long;
+ const cs=document.getElementById('characterSection');
+ cs.style.display=m.id==='seelenbund'?'block':'none';
+ document.getElementById('characterGrid').innerHTML=m.id==='seelenbund'?seelenbundCharacters.map(c=>`<div class="character-card"><img src="${c.image}" alt="${c.name}" loading="lazy"><strong>${c.name}</strong></div>`).join(''):'';
+
  document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<div class="chapter"><strong>${c}</strong><button class="text-btn" onclick="openReader('${m.id}',${i})">Im Webtoon lesen →</button></div>`).join('');
+ const characterSection=document.getElementById('seelenbundCharacters');characterSection.style.display=m.id==='seelenbund'?'block':'none';
+ if(m.id==='seelenbund'){
+ const characters=[['Alessio Moretti','28 Jahre · goldbraune Augen','alessio-moretti.jpg'],['Elena Moretti','20 Jahre · Alessios Schwester','elena-moretti.jpg'],['Sofia Bellandi','45 Jahre · Livias Mutter','sofia-bellandi.jpg'],['Livia Bellandi','18 Jahre · goldene Augen','livia-bellandi.jpg'],['Donatello Bellandi','52 Jahre · Livias Vater','donatello-bellandi.jpg'],['Vittorio Russo','28 Jahre · Rivale der Morettis','vittorio-russo.jpg'],['Gabriele Moretti','25 Jahre · Alessios Bruder','gabriele-moretti.jpg'],['Marco','31 Jahre · Alessios rechte Hand','marco.jpg']];
+ document.getElementById('characterGrid').innerHTML=characters.map(c=>`<article class="character-card"><img src="images/characters/${c[2]}" alt="Charakterdesign ${c[0]}"><strong>${c[0]}</strong><small>${c[1]}</small></article>`).join('');}
  document.getElementById('detailOverlay').classList.add('show');document.body.style.overflow='hidden';
 }
 
-function openReader(id,index){const m=manga.find(x=>x.id===id);if(!m)return;document.getElementById('readerMangaTitle').textContent=m.title;document.getElementById('readerChapterTitle').textContent=m.chapters[index]||'Kapitel';document.getElementById('readerPages').innerHTML=`<div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung. Sobald die hochkantigen Webtoon-Panels hochgeladen sind, erscheinen sie hier direkt untereinander – zum endlosen Scrollen.</p><span class="reader-format">1080 × 1920 px · Vertikales Scrollformat</span></div>`;document.getElementById('detailOverlay').classList.remove('show');document.getElementById('readerOverlay').classList.add('show');document.body.style.overflow='hidden';document.getElementById('readerOverlay').scrollTop=0;}
+function openReader(id,index){const m=manga.find(x=>x.id===id);if(!m)return;document.getElementById('readerMangaTitle').textContent=m.title;document.getElementById('readerChapterTitle').textContent=m.chapters[index]||'Kapitel';if(id==='seelenbund'&&index===0){document.getElementById('readerPages').innerHTML=Array.from({length:20},(_,i)=>`<img src="panel-${String(i+1).padStart(2,'0')}.png" alt="SEELENBUND Kapitel 1, Seite ${i+1}" loading="${i<2?'eager':'lazy'}">`).join('');}else{document.getElementById('readerPages').innerHTML=(id==='seelenbund'&&index===0)?seelenbundPanels.map((src,i)=>`<img src="${src}" alt="SEELENBUND – Kapitel 1, Bild ${i+1}" loading="${i<2?'eager':'lazy'}" onerror="this.style.display='none'">`).join(''):`<div class="reader-empty"><span class="reader-spark">✦</span><h2>Dieses Kapitel ist noch in Vorbereitung</h2><p>Sobald die Bilder hochgeladen sind, erscheinen sie hier direkt untereinander.</p><span class="reader-format">Originalformat · 1024 × 1536 px</span></div>`;}document.getElementById('detailOverlay').classList.remove('show');document.getElementById('readerOverlay').classList.add('show');document.body.style.overflow='hidden';document.getElementById('readerOverlay').scrollTop=0;}
 function closeReader(){document.getElementById('readerOverlay').classList.remove('show');document.body.style.overflow='';}
 
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show');document.body.style.overflow='';}
