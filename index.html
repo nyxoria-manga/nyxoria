@@ -71,6 +71,8 @@ footer strong{color:var(--text);letter-spacing:.18em}
 .chapter button{white-space:nowrap}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-top{grid-template-columns:1fr}.detail-cover{min-height:230px}}
 @media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:16px;letter-spacing:.15em}.logo{width:38px;height:38px}nav{gap:12px}nav a{font-size:12px}.hero{padding:28px 6vw 48px}.hero p{font-size:16px}.section{padding:44px 6vw}.grid{grid-template-columns:1fr;gap:16px}.cover{height:auto;aspect-ratio:2/3;max-height:none}.card-body{padding:16px}.card p{min-height:0}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}}
+
+.reader-overlay{display:none;position:fixed;inset:0;z-index:60;background:#100b18;overflow-y:auto}.reader-overlay.show{display:block}.reader-bar{height:64px;position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:#100b18f5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.reader-bar strong{font-family:'Playfair Display',serif;font-size:15px;text-align:center;flex:1}.reader-back,.reader-close,.reader-back-bottom{background:#24182f;color:var(--text);border:1px solid #c18aff55;border-radius:999px;padding:9px 13px}.reader-close{font-size:22px;width:40px;height:40px;padding:0}.reader-content{max-width:760px;margin:0 auto;padding:22px 14px 50px}.reader-chapter{text-align:center;color:var(--violet);font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,32px);margin:8px 0 24px}.reader-pages{display:flex;flex-direction:column;gap:0;background:#0b0810}.reader-pages img{display:block;width:100%;height:auto;margin:0;padding:0}.reader-empty{min-height:55vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 22px;background:linear-gradient(145deg,#24152f,#100b18 70%);border:1px solid var(--line);border-radius:18px}.reader-spark{font-size:38px;color:var(--violet)}.reader-empty h2{font-size:28px;margin:14px 0}.reader-empty p{max-width:500px;color:var(--muted)}.reader-format{margin-top:16px;color:var(--violet);font-size:12px;letter-spacing:.08em}.reader-back-bottom{display:block;margin:24px auto 0;padding:12px 20px}@media(max-width:520px){.reader-content{padding:16px 0 36px}.reader-chapter{padding:0 14px}.reader-empty{border-radius:0;min-height:60vh}.reader-bar{padding:0 10px}.reader-back{font-size:12px;padding:8px 10px}.reader-bar strong{font-size:13px}}
 </style>
 </head>
 <body>
@@ -115,6 +117,20 @@ footer strong{color:var(--text);letter-spacing:.18em}
     <div class="chapter-area"><div class="eyebrow">Kapitelübersicht</div><h3>Deine Reise beginnt hier</h3><div class="chapter-list" id="chapterList"></div></div>
   </div>
 </div>
+
+<div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Webtoon-Lesemodus">
+  <div class="reader-bar">
+    <button class="reader-back" onclick="closeReader()">← Zurück</button>
+    <strong id="readerMangaTitle">NYXORIA</strong>
+    <button class="reader-close" onclick="closeReader()" aria-label="Lesemodus schließen">×</button>
+  </div>
+  <div class="reader-content">
+    <div class="reader-chapter" id="readerChapterTitle"></div>
+    <div class="reader-pages" id="readerPages"><div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung. Sobald die hochkantigen Webtoon-Panels hochgeladen sind, erscheinen sie hier direkt untereinander – zum endlosen Scrollen.</p><span class="reader-format">1080 × 1920 px · Vertikales Scrollformat</span></div></div>
+    <button class="reader-back-bottom" onclick="closeReader()">Zurück zur Manga-Auswahl</button>
+  </div>
+</div>
+
 <script>
 const manga = [
  {id:'seelenbund',title:'SEELENBUND',genre:'Dark Romance',age:'16+',date:'2026-12-27',cover:'linear-gradient(145deg,#4b1729,#160d1b 75%)',coverImage:'seelenbund-cover.png',description:'Eine Liebe zwischen Macht, Geheimnissen und gefährlichen Versprechen.',long:'Livia Bellandi gerät in eine Welt, in der Loyalität einen hohen Preis hat. Alessio Moretti ist ein Mann, den alle fürchten – doch hinter seiner Fassade verbirgt sich eine Vergangenheit, die alles verändern könnte.',chapters:['Prolog – Die Frau aus meinen Träumen','Kapitel 1 – Ein gefährliches Wiedersehen','Kapitel 2 – Zwischen zwei Welten']},
@@ -144,14 +160,18 @@ function openDetail(id){
  document.getElementById('detailTags').innerHTML=`<span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span>`;
  document.getElementById('detailTitle').textContent=m.title;document.getElementById('detailAge').textContent='Alterskennzeichnung: '+m.age+' · Status: In Vorbereitung';
  document.getElementById('detailDescription').textContent=m.description;document.getElementById('detailLong').textContent=m.long;
- document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<div class="chapter"><strong>${c}</strong><span class="age">In Vorbereitung</span></div>`).join('');
+ document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<div class="chapter"><strong>${c}</strong><button class="text-btn" onclick="openReader('${m.id}',${i})">Im Webtoon lesen →</button></div>`).join('');
  document.getElementById('detailOverlay').classList.add('show');document.body.style.overflow='hidden';
 }
+
+function openReader(id,index){const m=manga.find(x=>x.id===id);if(!m)return;document.getElementById('readerMangaTitle').textContent=m.title;document.getElementById('readerChapterTitle').textContent=m.chapters[index]||'Kapitel';document.getElementById('readerPages').innerHTML=`<div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung. Sobald die hochkantigen Webtoon-Panels hochgeladen sind, erscheinen sie hier direkt untereinander – zum endlosen Scrollen.</p><span class="reader-format">1080 × 1920 px · Vertikales Scrollformat</span></div>`;document.getElementById('detailOverlay').classList.remove('show');document.getElementById('readerOverlay').classList.add('show');document.body.style.overflow='hidden';document.getElementById('readerOverlay').scrollTop=0;}
+function closeReader(){document.getElementById('readerOverlay').classList.remove('show');document.body.style.overflow='';}
+
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show');document.body.style.overflow='';}
 [search,genreFilter,sort].forEach(el=>el.addEventListener(el===search?'input':'change',render));
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('detailOverlay').addEventListener('click',e=>{if(e.target.id==='detailOverlay')closeDetail();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReader();closeDetail();}});
 render();
 </script>
 </body>
