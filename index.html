@@ -7,75 +7,60 @@
 <title>NYXORIA – Manga & Webtoons</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
-:root{--bg:#100b18;--panel:#1b1325;--panel2:#24182f;--text:#f7f0ff;--muted:#b9aabe;--violet:#c18aff;--violet2:#8d55bd;--line:#ffffff18;--gold:#e9c78e}
+:root{--bg:#100b18;--panel:#1b1325;--panel2:#24182f;--text:#f7f0ff;--muted:#b9aabe;--violet:#c18aff;--violet2:#8d55bd;--line:#ffffff20}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{height:72px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#100b18ed;backdrop-filter:blur(14px);z-index:10}
+header{height:72px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#100b18f2;backdrop-filter:blur(14px);z-index:10}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.2em;font-size:21px}
-.logo{
-width:42px;
-height:42px;
-border:0;
-background:transparent;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-}
-.logo img{
-width:100%;
-height:100%;
-object-fit:contain;
-display:block;
-}
+.logo{width:42px;height:42px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
 nav{display:flex;gap:24px}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}
 nav a:hover{color:var(--violet)}
-.hero{padding:90px 7vw 82px;background:radial-gradient(ellipse at 75% 30%,#512b673b,transparent 48%),linear-gradient(130deg,#171020,#100b18 70%);min-height:440px}
+.hero{padding:42px 6vw 68px;background:radial-gradient(ellipse at 75% 30%,#512b673b,transparent 48%),linear-gradient(130deg,#171020,#100b18 70%)}
+.hero-inner{max-width:1180px;margin:auto}
+.hero-banner{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;margin:0 auto 34px;border-radius:16px;border:1px solid var(--line)}
 .eyebrow{color:var(--violet);letter-spacing:.23em;text-transform:uppercase;font-size:12px;font-weight:700}
 h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.12}
-h1{font-size:clamp(42px,7vw,76px);max-width:760px;margin:24px 0}
+h1{font-size:clamp(42px,7vw,76px);max-width:760px;margin:20px 0}
 h1 em{color:var(--violet);font-weight:600}
 .hero p{max-width:660px;color:var(--muted);font-size:18px;line-height:1.8}
 .primary{border:0;border-radius:999px;background:linear-gradient(120deg,#c18aff,#8950b5);color:#160d20;padding:13px 22px;font-weight:700;margin-top:18px}
-.section{padding:62px 7vw}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+.section{padding:58px 6vw;max-width:1320px;margin:auto}
+.section-head{margin-bottom:26px}
 .section-head h2{font-size:clamp(30px,4vw,42px);margin:8px 0}
 .muted{color:var(--muted)}
-.feature{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;background:linear-gradient(120deg,#24162e,#171020);border:1px solid var(--line);border-radius:22px;padding:28px;align-items:center}
-.feature-art{min-height:250px;border-radius:16px;background:radial-gradient(circle at 50% 30%,#c18aff55,transparent 35%),linear-gradient(145deg,#392144,#120d1b);display:grid;place-items:center;text-align:center;padding:20px}
-.feature-art span{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,58px);font-weight:700;color:#ead8ff;text-shadow:0 8px 35px #c18aff55}
-.feature h3{font-size:32px;margin:12px 0}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;min-height:46px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:14px 16px;min-height:50px}
 .toolbar input{flex:1;min-width:190px}
-.toolbar select{min-width:150px}
+.toolbar select{min-width:160px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#c18aff88}
-.cover{height:245px;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden;background:var(--cover,linear-gradient(145deg,#4a245a,#160f20))}
-.cover:before,.feature-art:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff25;transform:rotate(35deg);border-radius:28px}
-.cover-title{position:relative;font-family:'Playfair Display',serif;font-size:30px;font-weight:700;line-height:1.12;text-shadow:0 3px 20px #0008}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#c18aff88}
+.cover{height:245px;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden;background:var(--cover)}
+.cover:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff25;transform:rotate(35deg);border-radius:28px}
+.cover-title{position:relative;font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.12;text-shadow:0 3px 20px #0008}
 .cover small{position:absolute;bottom:14px;left:16px;letter-spacing:.22em;font-size:9px;color:#ffffffb8}
 .card-body{padding:18px}
 .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
-.tag{font-size:11px;color:#e3c9ff;background:#8e5bb52b;border:1px solid #c18aff35;border-radius:99px;padding:4px 9px}
+.tag{font-size:12px;color:#e3c9ff;background:#8e5bb52b;border:1px solid #c18aff35;border-radius:99px;padding:5px 11px}
 .card h3{font-size:23px;margin:7px 0}
 .card p{color:var(--muted);font-size:14px;min-height:66px;margin:8px 0 16px}
-.card-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.text-btn{background:transparent;border:1px solid #c18aff88;color:var(--violet);padding:9px 13px;border-radius:999px;font-weight:600}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.text-btn{background:transparent;border:1px solid #c18aff88;color:var(--violet);padding:10px 15px;border-radius:999px;font-weight:600}
 .text-btn:hover{background:#c18aff18}
 .age{color:var(--muted);font-size:12px}
 .empty{display:none;color:var(--muted);padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px}
-footer{padding:35px 7vw;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.genre-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{padding:30px 6vw;border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer strong{color:var(--text);letter-spacing:.18em}
-.overlay{display:none;position:fixed;inset:0;background:#08050ddd;z-index:30;overflow:auto;padding:22px}
+.overlay{display:none;position:fixed;inset:0;background:#08050ddd;z-index:30;overflow:auto;padding:18px}
 .overlay.show{display:block}
 .dialog{max-width:900px;margin:25px auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative}
-.close{position:absolute;right:16px;top:14px;border:1px solid var(--line);background:#100b18;color:white;border-radius:50%;width:40px;height:40px;font-size:22px;z-index:2}
+.close{position:absolute;right:14px;top:14px;border:1px solid var(--line);background:#100b18;color:white;border-radius:50%;width:40px;height:40px;font-size:22px;z-index:2}
 .detail-top{display:grid;grid-template-columns:260px 1fr;gap:28px;padding:30px}
 .detail-cover{min-height:330px;border-radius:16px;background:var(--cover);display:grid;place-items:center;text-align:center;padding:20px;font:700 32px 'Playfair Display',serif}
 .detail-copy h2{font-size:38px;margin:10px 0}
@@ -84,52 +69,26 @@ footer strong{color:var(--text);letter-spacing:.18em}
 .chapter-list{display:grid;gap:10px}
 .chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
 .chapter button{white-space:nowrap}
-.reader{max-width:760px;margin:20px auto;background:#0d0912;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.reader-head{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.reader-head h2{font-size:23px;margin:0}
-.reader-pages{padding:22px;min-height:300px}
-.reader-placeholder{min-height:300px;border:1px dashed #c18aff66;border-radius:12px;display:grid;place-items:center;text-align:center;padding:28px;color:var(--muted);background:linear-gradient(145deg,#1c1227,#100b18)}
-.reader-placeholder strong{display:block;color:var(--violet);font-size:18px;margin-bottom:8px}
-.reader-pages img{display:block;width:100%;height:auto;margin:0 auto 2px}
-.reader-note{font-size:13px;color:var(--muted);padding:0 22px 22px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:1fr}.detail-top{grid-template-columns:1fr}.detail-cover{min-height:230px}}
-@media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:17px}nav{gap:12px}nav a{font-size:12px}.hero{padding:65px 6vw 60px}.section{padding:48px 6vw}.grid{grid-template-columns:1fr 1fr;gap:12px}.cover{height:190px}.cover-title{font-size:22px}.card-body{padding:13px}.card h3{font-size:18px}.card p{font-size:12px;min-height:88px}.card-actions{align-items:flex-start;flex-direction:column}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}.grid{grid-template-columns:1fr}}
-.hero-banner{
-display:block;
-width:100%;
-max-width:100%;
-height:auto;
-object-fit:contain;
-margin:0 auto 30px;
-border-radius:16px;
-}</style>
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-top{grid-template-columns:1fr}.detail-cover{min-height:230px}}
+@media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:16px;letter-spacing:.15em}.logo{width:38px;height:38px}nav{gap:12px}nav a{font-size:12px}.hero{padding:28px 6vw 48px}.hero p{font-size:16px}.section{padding:44px 6vw}.grid{grid-template-columns:1fr;gap:16px}.cover{height:220px}.card-body{padding:16px}.card p{min-height:0}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}}
+</style>
 </head>
 <body>
 <header>
-  <a class="brand" href="#start"><span class="logo">
-  <img src="nyxoria-logo-icon.png" alt="NYXORIA">
-  </span><span>NYXORIA</span></a>
+  <a class="brand" href="#start"><span class="logo"><img src="nyxoria-logo-icon.png" alt="NYXORIA Logo"></span><span>NYXORIA</span></a>
   <nav><a href="#start">Start</a><a href="#bibliothek">Bibliothek</a><a href="#genres">Genres</a></nav>
 </header>
-
 <main>
-<section class="hero" id="start"><img class="hero-banner" src="nyxoria-logo-banner-final.png" alt="NYXORIA Manga Webtoon Stories">
+<section class="hero" id="start"><div class="hero-inner">
+  <img class="hero-banner" src="nyxoria-logo-banner-final.png" alt="NYXORIA – Manga, Webtoon, Stories">
   <div class="eyebrow">✦ Deine Manga-Welt</div>
   <h1>Wo verborgene<br><em>Welten lebendig</em><br>werden.</h1>
   <p>Entdecke fantastische Welten, dunkle Geheimnisse und große Gefühle. Stöbere durch unabhängige Manga und Webtoons – kostenlos und ohne Anmeldung.</p>
   <button class="primary" onclick="document.getElementById('bibliothek').scrollIntoView({behavior:'smooth'})">Bibliothek entdecken ↓</button>
-</section>
-
-<section class="section">
-  <div class="eyebrow">NYXORIA empfiehlt</div>
-  <div class="feature">
-    <div class="feature-art"><span>NYXORIA<br>ORIGINALS ✦</span></div>
-    <div><div class="eyebrow">Im Rampenlicht</div><h3>Geschichten, die bleiben.</h3><p class="muted">Von düsterer Romantik bis zu fantastischen Abenteuern: Entdecke die Geschichten hinter den Covern und tauche Kapitel für Kapitel in neue Welten ein.</p><button class="text-btn" onclick="document.getElementById('bibliothek').scrollIntoView({behavior:'smooth'})">Alle Manga ansehen</button></div>
-  </div>
-</section>
+</div></section>
 
 <section class="section" id="bibliothek">
-  <div class="section-head"><div><div class="eyebrow">Stöbere & entdecke</div><h2>Die Manga-Bibliothek</h2><div class="muted">Jede Geschichte beginnt mit einer Seite.</div></div></div>
+  <div class="section-head"><div class="eyebrow">Stöbere & entdecke</div><h2>Die Manga-Bibliothek</h2><div class="muted">Jede Geschichte beginnt mit einer Seite.</div></div>
   <div class="toolbar">
     <input id="search" type="search" placeholder="Titel oder Beschreibung suchen …" aria-label="Manga suchen">
     <select id="genreFilter" aria-label="Genre filtern"><option value="Alle">Alle Genres</option></select>
@@ -138,13 +97,13 @@ border-radius:16px;
   <div class="grid" id="mangaGrid"></div>
   <div class="empty" id="empty">Keine Manga gefunden. Ändere deine Suche oder den Genrefilter.</div>
 </section>
-
 <section class="section" id="genres">
   <div class="eyebrow">Finde deine Welt</div><h2>Genres</h2>
-  <div class="toolbar" id="genreButtons"></div>
+  <p class="muted">Wähle ein Genre und entdecke passende Geschichten.</p>
+  <div class="genre-buttons" id="genreButtons"></div>
 </section>
 </main>
-<footer><strong>NYXORIA</strong><span>Deine Welt für Manga, Webtoons und fantastische Geschichten.</span><span>© <span id="year"></span> NYXORIA</span></footer>
+<footer><strong>NYXORIA</strong><span>Deine Welt für Manga, Webtoons und fantastische Geschichten.</span><span>© <span id="year"></span> NYXORIA · Alle Rechte vorbehalten.</span></footer>
 
 <div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-label="Manga-Details">
   <div class="dialog">
@@ -156,15 +115,6 @@ border-radius:16px;
     <div class="chapter-area"><div class="eyebrow">Kapitelübersicht</div><h3>Deine Reise beginnt hier</h3><div class="chapter-list" id="chapterList"></div></div>
   </div>
 </div>
-
-<div class="overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-label="Manga-Reader">
-  <div class="reader">
-    <div class="reader-head"><div><div class="eyebrow">NYXORIA READER</div><h2 id="readerTitle">Kapitel</h2></div><button class="close" onclick="closeReader()" aria-label="Reader schließen">×</button></div>
-    <div class="reader-pages" id="readerPages"></div>
-    <div class="reader-note">Lesetipp: Scrolle nach unten, um den Webtoon fortlaufend zu lesen. Die finalen Manga-Seiten werden hier später als Bilddateien eingefügt.</div>
-  </div>
-</div>
-
 <script>
 const manga = [
  {id:'seelenbund',title:'SEELENBUND',genre:'Dark Romance',age:'18+',date:'2026-12-27',cover:'linear-gradient(145deg,#4b1729,#160d1b 75%)',description:'Eine Liebe zwischen Macht, Geheimnissen und gefährlichen Versprechen.',long:'Livia Bellandi gerät in eine Welt, in der Loyalität einen hohen Preis hat. Alessio Moretti ist ein Mann, den alle fürchten – doch hinter seiner Fassade verbirgt sich eine Vergangenheit, die alles verändern könnte.',chapters:['Prolog – Die Frau aus meinen Träumen','Kapitel 1 – Ein gefährliches Wiedersehen','Kapitel 2 – Zwischen zwei Welten']},
@@ -174,15 +124,17 @@ const manga = [
  {id:'chaosk iss',title:'CHAOSKISS: NEON REBELLION',genre:'Music / Action',age:'12+',date:'2026-12-23',cover:'linear-gradient(145deg,#47236b,#10101d 75%)',description:'Vier Künstlerinnen. Eine Bühne. Und ein Geheimnis hinter dem perfekten Beat.',long:'Raven, Vex, Mimi und Nyx kämpfen sich durch Rivalitäten, Musik-Battles und unerwartete Wendungen. Doch ihre größte Herausforderung wartet abseits der Bühne.',chapters:['Episode 1 – Der erste Beat','Episode 2 – Rivalinnen im Rampenlicht','Episode 3 – Der Streit beginnt']},
  {id:'wunschpunsch',title:'DER WUNSCHPUNSCH',genre:'Fantasy / Humor',age:'6+',date:'2026-12-22',cover:'linear-gradient(145deg,#38604b,#121a1a 75%)',description:'Ein magischer Abend, ein gefährlicher Zaubertrank und jede Menge Chaos.',long:'Eine fantastische Manga-Adaption rund um Magie, Wünsche und die Folgen, wenn Zauberei außer Kontrolle gerät.',chapters:['Kapitel 1 – Eine verhängnisvolle Einladung','Kapitel 2 – Der Trank ist gebraut','Kapitel 3 – Mitternacht naht']}
 ];
-
-const grid=document.getElementById('mangaGrid'), search=document.getElementById('search'), genreFilter=document.getElementById('genreFilter'), sort=document.getElementById('sort');
+const grid=document.getElementById('mangaGrid');
+const search=document.getElementById('search');
+const genreFilter=document.getElementById('genreFilter');
+const sort=document.getElementById('sort');
 const genres=[...new Set(manga.map(m=>m.genre))].sort();
 genres.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;genreFilter.appendChild(o);});
 function render(){
  let list=manga.filter(m=>(genreFilter.value==='Alle'||m.genre===genreFilter.value)&&(`${m.title} ${m.description} ${m.genre}`).toLowerCase().includes(search.value.toLowerCase()));
  if(sort.value==='newest')list.sort((a,b)=>b.date.localeCompare(a.date));
- if(sort.value==='title')list.sort((a,b)=>a.title.localeCompare(b.title));
- if(sort.value==='genre')list.sort((a,b)=>a.genre.localeCompare(b.genre)||a.title.localeCompare(b.title));
+ if(sort.value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'de'));
+ if(sort.value==='genre')list.sort((a,b)=>a.genre.localeCompare(b.genre,'de')||a.title.localeCompare(b.title,'de'));
  grid.innerHTML=list.map(m=>`<article class="card"><div class="cover" style="--cover:${m.cover}"><div class="cover-title">${m.title}</div><small>NYXORIA ORIGINAL</small></div><div class="card-body"><div class="tags"><span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span></div><h3>${m.title}</h3><p>${m.description}</p><div class="card-actions"><span class="age">${m.age} · In Vorbereitung</span><button class="text-btn" onclick="openDetail('${m.id}')">Entdecken →</button></div></div></article>`).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
 }
@@ -191,37 +143,18 @@ document.getElementById('genreButtons').innerHTML=genres.map(g=>`<button class="
 function openDetail(id){
  const m=manga.find(x=>x.id===id);if(!m)return;
  document.getElementById('detailCover').style.background=m.cover;document.getElementById('detailCover').textContent=m.title;
- document.getElementById('detailTags').innerHTML=`<span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel</span>`;
+ document.getElementById('detailTags').innerHTML=`<span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span>`;
  document.getElementById('detailTitle').textContent=m.title;document.getElementById('detailAge').textContent='Alterskennzeichnung: '+m.age+' · Status: In Vorbereitung';
  document.getElementById('detailDescription').textContent=m.description;document.getElementById('detailLong').textContent=m.long;
- document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<div class="chapter"><span><strong>${c}</strong><br><small class="muted">Kapitel ${i+1}</small></span><button class="text-btn" onclick="openReader('${m.id}',${i})">Lesen</button></div>`).join('');
+ document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<div class="chapter"><strong>${c}</strong><span class="age">In Vorbereitung</span></div>`).join('');
  document.getElementById('detailOverlay').classList.add('show');document.body.style.overflow='hidden';
 }
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show');document.body.style.overflow='';}
-function openReader(id,index){
- const m=manga.find(x=>x.id===id);if(!m)return;
- closeDetail();document.getElementById('readerTitle').textContent=m.title+' – '+m.chapters[index];
- document.getElementById('readerPages').innerHTML=`<div class="reader-placeholder"><div><strong>${m.chapters[index]}</strong>Die Leseseiten für dieses Kapitel sind noch nicht hochgeladen.<br><br>Füge deine fertigen Manga-Seiten als Bilder in den Website-Ordner ein. Anschließend können die Bilddateien hier angezeigt werden.</div></div>`;
- document.getElementById('readerOverlay').classList.add('show');document.body.style.overflow='hidden';
-}
-function closeReader(){document.getElementById('readerOverlay').classList.remove('show');document.body.style.overflow='';}
 [search,genreFilter,sort].forEach(el=>el.addEventListener(el===search?'input':'change',render));
 document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('detailOverlay').addEventListener('click',e=>{if(e.target.id==='detailOverlay')closeDetail();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail();});
 render();
 </script>
 </body>
-</html>ta-genre="Drama" data-date="2026-12-15"><div class="poster blue"><span class="age">AB 12</span><span class="symbol">✦</span><strong class="poster-title">JENSEITS<br>DER STERNE</strong></div><div class="card-body"><h3>Jenseits der Sterne</h3><div class="tags"><span>Drama</span><span>Fantasy</span></div><p>Zwei verlorene Seelen begegnen sich an einem Ort, an dem Wünsche Wirklichkeit werden können.</p><div class="card-foot"><span>Kapitel in Vorbereitung</span><span>15.12.2026</span></div></div></article>
-<article class="card" data-title="Das Haus im Nebel" data-genre="Horror" data-date="2026-12-12"><div class="poster green"><span class="age">AB 12</span><span class="symbol">♧</span><strong class="poster-title">DAS HAUS<br>IM NEBEL</strong></div><div class="card-body"><h3>Das Haus im Nebel</h3><div class="tags"><span>Horror</span><span>Mystery</span></div><p>Ein verlassenes Haus. Eine verschlossene Tür. Und eine Stimme, die deinen Namen kennt.</p><div class="card-foot"><span>Kapitel in Vorbereitung</span><span>12.12.2026</span></div></div></article>
-<article class="card" data-title="Klingen der Ewigkeit" data-genre="Action" data-date="2026-12-09"><div class="poster gold"><span class="age">AB 12</span><span class="symbol">⚔</span><strong class="poster-title">KLINGEN DER<br>EWIGKEIT</strong></div><div class="card-body"><h3>Klingen der Ewigkeit</h3><div class="tags"><span>Action</span><span>Fantasy</span></div><p>Eine unerfahrene Kämpferin entdeckt eine Macht, die das Schicksal ganzer Reiche verändern könnte.</p><div class="card-foot"><span>Kapitel in Vorbereitung</span><span>09.12.2026</span></div></div></article>
-<article class="card" data-title="Ein Sommer für immer" data-genre="Romance" data-date="2026-12-05"><div class="poster red"><span class="age">AB 12</span><span class="symbol">❀</span><strong class="poster-title">EIN SOMMER<br>FÜR IMMER</strong></div><div class="card-body"><h3>Ein Sommer für immer</h3><div class="tags"><span>Romance</span><span>Drama</span></div><p>Ein zufälliges Wiedersehen lässt zwei alte Herzen fragen, ob manche Geschichten eine zweite Chance verdienen.</p><div class="card-foot"><span>Kapitel in Vorbereitung</span><span>05.12.2026</span></div></div></article>
-</div><div class="empty" id="empty">Keine Manga gefunden. Ändere deinen Suchbegriff oder Genre-Filter.</div>
-<div class="note"><strong>Hinweis:</strong> Die sechs Einträge sind Demo-Platzhalter für das Layout, keine bereits veröffentlichten Manga. Wir ersetzen Titel, Beschreibungen und Cover durch deine eigenen Werke, bevor NYXORIA online geht.</div>
-</section>
-<section class="section" id="genres"><p class="eyebrow">STÖBERE DURCH DIE WELTEN</p><h2>Jede Geschichte hat ihr Genre.</h2><p class="muted">Fantasy · Dark Romance · Romance · Horror · Action · Drama</p></section>
-</main><footer><div class="brand"><b>夜</b>NYXORIA</div><p>Wo verborgene Welten lebendig werden.</p><small>© NYXORIA · Alle Rechte an den veröffentlichten Werken verbleiben bei ihren Urhebern.</small></footer>
-<script>
-const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),sort=document.getElementById('sort'),grid=document.getElementById('grid'),empty=document.getElementById('empty'),count=document.getElementById('count');
-let genre='Alle';
-function update(){const q=search.value.trim().toLocaleLowerCase('de');let shown=cards.filter(c=>(genre==='Alle'||c.dataset.genre===genre||c.querySelector('.tags').textContent.includes(genre))&&(c.dataset.title.toLocaleLowerCase('de').includes(q)||c.dataset.genre.toLocaleLowerCase('de').includes(q)||c.textContent.toLocaleLowerCase('de').includes(q)));shown.sort((a,b)=>sort.value==='az'?a.dataset.title.localeCompare(b.dataset.title,'de'):sort.value==='old'?a.dataset.date.localeCompare(b.dataset.date):b.dataset.date.localeCompare(a.dataset.date));cards.forEach(c=>c.hidden=true);shown.forEach(c=>{c.hidden=false;grid.appendChild(c)});empty.style.display=shown.length?'none':'block';count.textContent=shown.length+' Geschichten';}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-genre]');if(!b)return;genre=b.dataset.genre;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);sort.addEventListener('change',update);update();
-</script></body></html>
+</html>
