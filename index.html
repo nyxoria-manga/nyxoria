@@ -40,7 +40,7 @@ h1 em{color:var(--violet);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:#c18aff88}
-.cover{height:245px;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden;background:var(--cover)}
+.cover{height:auto;aspect-ratio:2/3;max-height:440px;display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden;background:var(--cover)}
 .cover:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff25;transform:rotate(35deg);border-radius:28px}
 .cover-title{position:relative;font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.12;text-shadow:0 3px 20px #0008}
 .cover small{position:absolute;bottom:14px;left:16px;letter-spacing:.22em;font-size:9px;color:#ffffffb8}
@@ -70,7 +70,7 @@ footer strong{color:var(--text);letter-spacing:.18em}
 .chapter{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
 .chapter button{white-space:nowrap}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-top{grid-template-columns:1fr}.detail-cover{min-height:230px}}
-@media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:16px;letter-spacing:.15em}.logo{width:38px;height:38px}nav{gap:12px}nav a{font-size:12px}.hero{padding:28px 6vw 48px}.hero p{font-size:16px}.section{padding:44px 6vw}.grid{grid-template-columns:1fr;gap:16px}.cover{height:220px}.card-body{padding:16px}.card p{min-height:0}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}}
+@media(max-width:520px){header{padding:0 5vw;height:64px}.brand{font-size:16px;letter-spacing:.15em}.logo{width:38px;height:38px}nav{gap:12px}nav a{font-size:12px}.hero{padding:28px 6vw 48px}.hero p{font-size:16px}.section{padding:44px 6vw}.grid{grid-template-columns:1fr;gap:16px}.cover{height:auto;aspect-ratio:2/3;max-height:none}.card-body{padding:16px}.card p{min-height:0}.section-head{display:block}.detail-top{padding:22px}.chapter-area{padding:0 22px 22px}.chapter{align-items:flex-start;flex-direction:column}.overlay{padding:8px}.dialog{margin:8px auto}}
 </style>
 </head>
 <body>
@@ -133,14 +133,14 @@ function render(){
  if(sort.value==='newest')list.sort((a,b)=>b.date.localeCompare(a.date));
  if(sort.value==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'de'));
  if(sort.value==='genre')list.sort((a,b)=>a.genre.localeCompare(b.genre,'de')||a.title.localeCompare(b.title,'de'));
- grid.innerHTML=list.map(m=>`<article class="card"><div class="cover" style="--cover:${m.cover}">${m.coverImage?`<img src="${m.coverImage}" alt="Cover von ${m.title}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">`:`<div class="cover-title">${m.title}</div>`}<small>NYXORIA ORIGINAL</small></div><div class="card-body"><div class="tags"><span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span></div><h3>${m.title}</h3><p>${m.description}</p><div class="card-actions"><span class="age">${m.age} · In Vorbereitung</span><button class="text-btn" onclick="openDetail('${m.id}')">Entdecken →</button></div></div></article>`).join('');
+ grid.innerHTML=list.map(m=>`<article class="card"><div class="cover" style="--cover:${m.cover}">${m.coverImage?`<img src="${m.coverImage}" alt="Cover von ${m.title}" style="width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#100b18">`:`<div class="cover-title">${m.title}</div>`}<small>NYXORIA ORIGINAL</small></div><div class="card-body"><div class="tags"><span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span></div><h3>${m.title}</h3><p>${m.description}</p><div class="card-actions"><span class="age">${m.age} · In Vorbereitung</span><button class="text-btn" onclick="openDetail('${m.id}')">Entdecken →</button></div></div></article>`).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
 }
 function setGenre(g){genreFilter.value=g;render();document.getElementById('bibliothek').scrollIntoView({behavior:'smooth'});}
 document.getElementById('genreButtons').innerHTML=genres.map(g=>`<button class="text-btn" onclick="setGenre('${g}')">${g}</button>`).join('')+'<button class="text-btn" onclick="setGenre(\'Alle\')">Alle anzeigen</button>';
 function openDetail(id){
  const m=manga.find(x=>x.id===id);if(!m)return;
- document.getElementById('detailCover').style.background=m.cover;document.getElementById('detailCover').innerHTML=m.coverImage?`<img src="${m.coverImage}" alt="Cover von ${m.title}" style="width:100%;height:100%;min-height:330px;object-fit:cover;border-radius:16px">`:m.title;
+ document.getElementById('detailCover').style.background=m.cover;document.getElementById('detailCover').innerHTML=m.coverImage?`<img src="${m.coverImage}" alt="Cover von ${m.title}" style="width:100%;height:100%;min-height:330px;object-fit:contain;border-radius:16px;background:#100b18">`:m.title;
  document.getElementById('detailTags').innerHTML=`<span class="tag">${m.genre}</span><span class="tag">${m.chapters.length} Kapitel geplant</span>`;
  document.getElementById('detailTitle').textContent=m.title;document.getElementById('detailAge').textContent='Alterskennzeichnung: '+m.age+' · Status: In Vorbereitung';
  document.getElementById('detailDescription').textContent=m.description;document.getElementById('detailLong').textContent=m.long;
