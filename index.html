@@ -182,7 +182,7 @@ function openDetail(id){
  const characterSection=document.getElementById('seelenbundCharacters');characterSection.style.display=m.id==='seelenbund'?'block':'none';
  if(m.id==='seelenbund'){
  const characters=[['Alessio Moretti','28 Jahre · goldbraune Augen','alessio-moretti.jpg'],['Elena Moretti','20 Jahre · Alessios Schwester','elena-moretti.jpg'],['Sofia Bellandi','45 Jahre · Livias Mutter','sofia-bellandi.jpg'],['Livia Bellandi','18 Jahre · goldene Augen','livia-bellandi.jpg'],['Donatello Bellandi','52 Jahre · Livias Vater','donatello-bellandi.jpg'],['Vittorio Russo','28 Jahre · Rivale der Morettis','vittorio-russo.jpg'],['Gabriele Moretti','25 Jahre · Alessios Bruder','gabriele-moretti.jpg'],['Marco','31 Jahre · Alessios rechte Hand','marco.jpg']];
- document.getElementById('characterGrid').innerHTML=characters.map(c=>`<article class="character-card"><img src="images/characters/${c[2]}" alt="Charakterdesign ${c[0]}"><strong>${c[0]}</strong><small>${c[1]}</small></article>`).join('');}
+ document.getElementById('characterGrid').innerHTML=characters.map(c=>`<article class="character-card"><img src="${c[2]}" alt="Charakterdesign ${c[0]}"><strong>${c[0]}</strong><small>${c[1]}</small></article>`).join('');}
  document.getElementById('detailOverlay').classList.add('show');document.body.style.overflow='hidden';
 }
 
