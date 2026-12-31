@@ -121,16 +121,16 @@ footer strong{color:var(--text);letter-spacing:.18em}
       <div class="section-head"><div class="eyebrow">SEELENBUND · INHALT</div><h2>Unterordner</h2><p class="muted">Wähle zuerst den Bereich, den du öffnen möchtest.</p></div>
       <div class="folder-list" id="seelenbundFolders">
         <button class="folder-card" onclick="openSeelenbundFolder('characters')"><span class="folder-icon">▣</span><span><strong>Charaktere</strong><small>Alle acht Figuren aus SEELENBUND</small></span><span class="folder-arrow">→</span></button>
-        <button class="folder-card" onclick="openSeelenbundFolder('chapter1')"><span class="folder-icon">▤</span><span><strong>Kapitel</strong><small>Kapitel 1 und Kapitel 2 · Webtoon lesen</small></span><span class="folder-arrow">→</span></button>
+        <div class="chapter-area" style="padding:8px 0 0">
+          <div class="eyebrow">Kapitelübersicht</div>
+          <h3>Deine Reise beginnt hier</h3>
+          <div class="chapter-list" id="chapterList"></div>
+        </div>
       </div>
       <div class="folder-content" id="seelenbundCharacterFolder" hidden>
         <button class="text-btn folder-back" onclick="backToSeelenbundFolders()">← Zurück zu SEELENBUND</button>
         <div class="section-head"><div class="eyebrow">Die Figuren</div><h2>Charaktere aus SEELENBUND</h2><p class="muted">Lerne die Figuren und ihre Geschichten kennen.</p></div>
         <div class="character-grid" id="characterGrid"></div>
-      </div>
-      <div class="folder-content" id="seelenbundChapterFolder" hidden>
-        <button class="text-btn folder-back" onclick="backToSeelenbundFolders()">← Zurück zu SEELENBUND</button>
-        <div class="chapter-area"><div class="eyebrow">Kapitelübersicht</div><h3>Deine Reise beginnt hier</h3><div class="chapter-list" id="chapterList"></div></div>
       </div>
     </section>
   </div>
@@ -194,20 +194,19 @@ function openDetail(id){
  if(m.id==='seelenbund'){
    document.getElementById('seelenbundFolders').hidden=false;
    document.getElementById('seelenbundCharacterFolder').hidden=true;
-   document.getElementById('seelenbundChapterFolder').hidden=true;
-   document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<div class="chapter"><strong>${c}</strong><button class="text-btn" onclick="openReader('${m.id}',${i})">Im Webtoon lesen →</button></div>`).join('');
+   document.getElementById('chapterList').innerHTML=m.chapters.map((c,i)=>`<button class="folder-card" style="width:100%" onclick="openReader('${m.id}',${i})"><span class="folder-icon">${String(i+1).padStart(2,'0')}</span><span><strong>${c}</strong><small>Webtoon lesen</small></span><span class="folder-arrow">→</span></button>`).join('');
  }
  document.getElementById('detailOverlay').classList.add('show');document.body.style.overflow='hidden';
 }
 function openSeelenbundFolder(folder){
  document.getElementById('seelenbundFolders').hidden=true;
  document.getElementById('seelenbundCharacterFolder').hidden=folder!=='characters';
- document.getElementById('seelenbundChapterFolder').hidden=folder!=='chapter1';
+
 }
 function backToSeelenbundFolders(){
  document.getElementById('seelenbundFolders').hidden=false;
  document.getElementById('seelenbundCharacterFolder').hidden=true;
- document.getElementById('seelenbundChapterFolder').hidden=true;
+
 }
 
 function openReader(id,index){const m=manga.find(x=>x.id===id);if(!m)return;document.getElementById('readerMangaTitle').textContent=m.title;document.getElementById('readerChapterTitle').textContent=m.chapters[index]||'Kapitel';let folder='';let prefix='';if(id==='seelenbund'&&index===0){folder='';prefix='panel-';}else if(id==='seelenbund'&&index===1){folder='Seelenbund/Kapitel 2 - Die Verlobung/';prefix='Panel-';}let pages='';if(folder!==''||index===0){pages=Array.from({length:60},(_,i)=>`<img src="${folder}${prefix}${String(i+1).padStart(2,'0')}.png" alt="SEELENBUND – ${m.chapters[index]}, Panel ${i+1}" loading="lazy" onerror="this.remove()">`).join('');}else{pages=`<div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung.</p><span class="reader-format">Vertikales Scrollformat</span></div>`;}document.getElementById('readerPages').innerHTML=pages;document.getElementById('detailOverlay').classList.remove('show');document.getElementById('readerOverlay').classList.add('show');document.body.style.overflow='hidden';document.getElementById('readerOverlay').scrollTop=0;}
