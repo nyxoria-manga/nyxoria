@@ -121,7 +121,7 @@ footer strong{color:var(--text);letter-spacing:.18em}
       <div class="section-head"><div class="eyebrow">SEELENBUND · INHALT</div><h2>Unterordner</h2><p class="muted">Wähle zuerst den Bereich, den du öffnen möchtest.</p></div>
       <div class="folder-list" id="seelenbundFolders">
         <button class="folder-card" onclick="openSeelenbundFolder('characters')"><span class="folder-icon">▣</span><span><strong>Charaktere</strong><small>Alle acht Figuren aus SEELENBUND</small></span><span class="folder-arrow">→</span></button>
-        <button class="folder-card" onclick="openSeelenbundFolder('chapter1')"><span class="folder-icon">▤</span><span><strong>Kapitel 1</strong><small>Die Frau aus meinem Traum</small></span><span class="folder-arrow">→</span></button>
+        <button class="folder-card" onclick="openReader('seelenbund',0)"><span class="folder-icon">▤</span><span><strong>Kapitel 1</strong><small>Die Frau aus meinem Traum · direkt lesen</small></span><span class="folder-arrow">→</span></button>
       </div>
       <div class="folder-content" id="seelenbundCharacterFolder" hidden>
         <button class="text-btn folder-back" onclick="backToSeelenbundFolders()">← Zurück zu SEELENBUND</button>
@@ -157,14 +157,14 @@ const manga = [
  {id:'wunschpunsch',title:'DIE MITTERNACHTSBRAUER',genre:'Fantasy / Humor',age:'12+',date:'2026-12-22',cover:'linear-gradient(145deg,#38604b,#121a1a 75%)',coverImage:'mitternachtsbrauer-cover.png',description:'Ein magischer Abend, ein gefährlicher Zaubertrank und jede Menge Chaos.',long:'Eine fantastische Manga-Adaption rund um Magie, Wünsche und die Folgen, wenn Zauberei außer Kontrolle gerät.',chapters:['Kapitel 1 – Eine verhängnisvolle Einladung','Kapitel 2 – Der Trank ist gebraut','Kapitel 3 – Mitternacht naht']}
 ];
 const characters = [
- {name:'Alessio Moretti',image:'alessio-moretti.jpg',meta:'28 Jahre · goldbraune Augen'},
- {name:'Livia Bellandi',image:'livia-bellandi.jpg',meta:'18 Jahre · goldene Augen'},
- {name:'Elena Moretti',image:'elena-moretti.jpg',meta:'20 Jahre · Alessios Schwester'},
- {name:'Gabriele Moretti',image:'gabriele-moretti.jpg',meta:'25 Jahre · Alessios Bruder'},
- {name:'Marco',image:'marco.jpg',meta:'31 Jahre · Alessios rechte Hand'},
- {name:'Donatello Bellandi',image:'donatello-bellandi.jpg',meta:'52 Jahre · Livias Vater'},
- {name:'Sofia Bellandi',image:'sofia-bellandi.jpg',meta:'45 Jahre · Livias Mutter'},
- {name:'Vittorio Russo',image:'vittorio-russo.jpg',meta:'28 Jahre · Rivale der Morettis'}
+ {name:'Alessio Moretti',image:'marco.jpg',meta:'28 Jahre · goldbraune Augen'},
+ {name:'Livia Bellandi',image:'donatello-bellandi.jpg',meta:'18 Jahre · goldene Augen'},
+ {name:'Elena Moretti',image:'gabriele-moretti.jpg',meta:'20 Jahre · Alessios Schwester'},
+ {name:'Gabriele Moretti',image:'elena-moretti.jpg',meta:'25 Jahre · Alessios Bruder'},
+ {name:'Marco',image:'alessio-moretti.jpg',meta:'31 Jahre · Alessios rechte Hand'},
+ {name:'Donatello Bellandi',image:'livia-bellandi.jpg',meta:'52 Jahre · Livias Vater'},
+ {name:'Sofia Bellandi',image:'vittorio-russo.jpg',meta:'45 Jahre · Livias Mutter'},
+ {name:'Vittorio Russo',image:'sofia-bellandi.jpg',meta:'28 Jahre · Rivale der Morettis'}
 ];
 document.getElementById('characterGrid').innerHTML=characters.map(c=>`<article class="character-card"><img src="${c.image}" alt="Charakterdesign ${c.name}"><div class="character-info"><h3>${c.name}</h3><p>${c.meta}</p></div></article>`).join('');
 
