@@ -209,7 +209,44 @@ function backToSeelenbundFolders(){
 
 }
 
-function openReader(id,index){const m=manga.find(x=>x.id===id);if(!m)return;document.getElementById('readerMangaTitle').textContent=m.title;document.getElementById('readerChapterTitle').textContent=m.chapters[index]||'Kapitel';let folder='';let prefix='';if(id==='seelenbund'&&index===0){folder='';prefix='panel-';}else if(id==='seelenbund'&&index===1){folder='Seelenbund/Kapitel 2 - Die Verlobung/';prefix='Panel-';}else if(id==='seelenbund'&&index===2){folder='Kapitel 3 - Unter seinem Dach/';prefix='Panel-';}else if(id==='seelenbund'&&index===3){folder='SEELENBUND_Kapitel_4_Die_Jagd_beginnt/';prefix='panel-';}let pages='';if(folder!==''||index===0){const pageCount=(id==='seelenbund'&&index===3)?18:60;pages=Array.from({length:pageCount},(_,i)=>`<img src="${folder}${prefix}${String(i+1).padStart(2,'0')}.jpg" alt="SEELENBUND – ${m.chapters[index]}, Panel ${i+1}" loading="lazy" onerror="this.remove()">`).join('');}else{pages=`<div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung.</p><span class="reader-format">Vertikales Scrollformat</span></div>`;}document.getElementById('readerPages').innerHTML=pages;document.getElementById('detailOverlay').classList.remove('show');document.getElementById('readerOverlay').classList.add('show');document.body.style.overflow='hidden';document.getElementById('readerOverlay').scrollTop=0;}
+function openReader(id,index){
+ const m=manga.find(x=>x.id===id);if(!m)return;
+ document.getElementById('readerMangaTitle').textContent=m.title;
+ document.getElementById('readerChapterTitle').textContent=m.chapters[index]||'Kapitel';
+ const pagesEl=document.getElementById('readerPages');
+ if(id!=='seelenbund'){
+   pagesEl.innerHTML=`<div class="reader-empty"><span class="reader-spark">✦</span><h2>Dein Webtoon beginnt hier</h2><p>Dieses Kapitel ist noch in Vorbereitung.</p><span class="reader-format">Vertikales Scrollformat</span></div>`;
+ } else {
+   const count=20;
+   const folderCandidates=[
+    ['images/seelenbund/kapitel-1/','panel-','.png'],
+    ['','seelenbund-kapitel-1-','.jpg'],
+    ['','panel-','.jpg'],['','panel-','.png']
+   ];
+   const chapter2=[
+    ['Kapitel 2 - Die Verlobung/','Panel-','.png'],
+    ['Seelenbund/Kapitel 2 - Die Verlobung/','Panel-','.png']
+   ];
+   const chapter3=[
+    ['Kapitel-3-Unter-seinem-Dach/','Panel-','.png'],
+    ['Kapitel 3 - Unter seinem Dach/','Panel-','.png']
+   ];
+   const chapter4=[
+    ['Kapitel 4 - Die Jagd beginnt/','panel-','.jpg'],
+    ['SEELENBUND_Kapitel_4_Die_Jagd_beginnt/','panel-','.jpg'],
+    ['SEELENBUND_Kapitel_4_Die_Jagd_beginnt/','panel-','.png']
+   ];
+   const candidates=index===0?folderCandidates:index===1?chapter2:index===2?chapter3:chapter4;
+   pagesEl.innerHTML=Array.from({length:index===3?18:count},(_,i)=>{
+     const n=String(i+1).padStart(2,'0');
+     const urls=candidates.map(c=>c[0]+c[1]+n+c[2]);
+     return `<img src="${urls[0]}" data-fallbacks='${JSON.stringify(urls.slice(1))}' data-fallback-index="0" alt="${m.chapters[index]}, Panel ${i+1}" loading="lazy" onerror="const a=JSON.parse(this.dataset.fallbacks||'[]');const k=Number(this.dataset.fallbackIndex||0);if(k<a.length){this.dataset.fallbackIndex=k+1;this.src=a[k]}else{this.style.display='none'}">`;
+   }).join('');
+ }
+ document.getElementById('detailOverlay').classList.remove('show');
+ document.getElementById('readerOverlay').classList.add('show');
+ document.body.style.overflow='hidden';document.getElementById('readerOverlay').scrollTop=0;
+}
 function closeReader(){document.getElementById('readerOverlay').classList.remove('show');document.getElementById('detailOverlay').classList.add('show');document.body.style.overflow='hidden';}
 
 function closeDetail(){document.getElementById('detailOverlay').classList.remove('show');document.body.style.overflow='';}
